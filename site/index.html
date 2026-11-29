@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>BELLI</title>
-  <meta name="description" content="BELLI – Musik aus dem Elfenwald. Jetzt hören auf Spotify, Apple Music &amp; Amazon Music. Videos, Konzerte und Booking.">
+  <meta name="description" content="BELLI – Dark, Dreamy Indie-Pop aus dem Feenwald. Die Debüt-EP „ich bleib hier“ jetzt hören. Videos, Konzerte, Merch, Presse, Booking und die Fairy-Fam.">
   <meta name="theme-color" content="#03080a">
   <link rel="canonical" href="https://bellimusik.de/">
 
   <meta property="og:site_name" content="BELLI">
   <meta property="og:title" content="BELLI">
-  <meta property="og:description" content="Jetzt hören: feelings, blumenmeer, wolkenlos.">
+  <meta property="og:description" content="Jetzt hören: die Debüt-EP „ich bleib hier“ von BELLI.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://bellimusik.de/">
   <meta property="og:image" content="https://bellimusik.de/assets/img/share.jpg">
@@ -24,6 +24,7 @@
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="assets/fonts/cormorant-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/fairy.css">
 
   <script type="application/ld+json">
   {
@@ -33,13 +34,15 @@
     "url": "https://bellimusik.de/",
     "image": "https://bellimusik.de/assets/img/share.jpg",
     "email": "lm@eskapaden.net",
+    "genre": "Dark, Dreamy Indie-Pop",
     "sameAs": [
       "https://open.spotify.com/artist/5mP8f62pbhO2GlQI1I4yin",
       "https://music.apple.com/de/artist/belli/1548826622",
       "https://music.amazon.de/artists/B0DGY2B14V/belli",
       "https://www.instagram.com/ohhbelli/",
       "https://www.tiktok.com/@ohhbelli",
-      "https://www.youtube.com/@ohhbelli"
+      "https://www.youtube.com/@ohhbelli",
+      "https://linktr.ee/ohhbelli"
     ]
   }
   </script>
@@ -47,6 +50,17 @@
 </head>
 <body>
   <a class="skip" href="#lauschen">Zum Inhalt springen</a>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-tree" viewBox="0 0 24 24"><path d="M12 21v-6M12 15l-4-3M12 13l4-3M12 3l1.6 3.4L17 8l-3.4 1.6L12 13l-1.6-3.4L7 8l3.4-1.6z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3M4 15a2 2 0 0 1 2-2h1v7H6a2 2 0 0 1-2-2zM20 15a2 2 0 0 0-2-2h-1v7h1a2 2 0 0 0 2-2z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+      <symbol id="i-notes" viewBox="0 0 24 24"><path d="M9 18V6l11-2v12M9 9l11-2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="17.5" cy="16" r="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+      <symbol id="i-disc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="2.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 6.5a5.5 5.5 0 0 1 5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity=".7"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></symbol>
+      <symbol id="i-camera" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor"/></symbol>
+      <symbol id="i-note" viewBox="0 0 24 24"><path d="M13 4v11.5M13 4c.5 2.5 2.5 4.5 5 4.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="9.5" cy="16" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    </defs>
+  </svg>
 
   <!-- die Szene: Sternenhimmel, Nebel, Feen -->
   <canvas id="sky" aria-hidden="true"></canvas>
@@ -55,11 +69,14 @@
   <canvas id="fx" aria-hidden="true"></canvas>
 
   <header class="top" id="top">
-    <a href="#wald" aria-label="BELLI – zum Anfang"><img class="top__sig" src="assets/img/signature.webp" alt="" width="70" height="70"></a>
+    <a href="#wald" aria-label="BELLI – zum Anfang"><img class="top__sig" src="assets/img/logo-belli.webp" alt="" width="70" height="57"></a>
     <nav class="nav" aria-label="Hauptnavigation">
       <a href="#lauschen">lauschen</a><i>✦</i>
+      <a href="#neu">neu</a><i>✦</i>
       <a href="#visionen">visionen</a><i>✦</i>
       <a href="#feenkreis">feenkreis</a><i>✦</i>
+      <a href="#merch">merch</a><i>✦</i>
+      <a href="#presse">presse</a><i>✦</i>
       <a href="#botschaft">botschaft</a>
     </nav>
   </header>
@@ -76,8 +93,8 @@
       <canvas class="forest forest--far" data-forest="far" aria-hidden="true"></canvas>
 
       <div class="hero__inner">
-        <h1 id="belli"><img class="hero__sig" src="assets/img/signature.webp" alt="BELLI" width="360" height="360"></h1>
-        <p class="hero__whisper">jetzt hören</p>
+        <h1 id="belli"><img class="hero__sig" src="assets/img/logo-belli.webp" alt="BELLI" width="900" height="736"></h1>
+        <p class="hero__whisper">neue ep <b>„ich bleib hier“</b> – jetzt hören</p>
         <div class="hero__links">
           <a class="spell" href="https://open.spotify.com/intl-de/artist/5mP8f62pbhO2GlQI1I4yin" target="_blank" rel="noopener"><span>Spotify</span></a>
           <a class="spell" href="https://music.apple.com/de/artist/belli/1548826622" target="_blank" rel="noopener"><span>Apple Music</span></a>
@@ -95,40 +112,65 @@
       <div class="chapter__head emerge">
         <span class="numeral">ii</span>
         <h2 class="chapter__title" id="lauschen-t">lauschen</h2>
-        <p class="chapter__line">Pflück dir einen Pilz – jeder führt zu BELLI.</p>
+        <p class="chapter__line">Folg dem Feenstaub – jeder Weg führt zu BELLI.</p>
       </div>
-      <div class="meadow">
-        <a class="shroom-link emerge" href="https://open.spotify.com/intl-de/artist/5mP8f62pbhO2GlQI1I4yin" target="_blank" rel="noopener">
-          <span class="shroom" data-shroom="glow:mint;h:200;cap:150;seed:3"></span>
-          <span class="shroom-link__name">Spotify</span><span class="shroom-link__hint">folgen</span>
-        </a>
-        <a class="shroom-link emerge" href="https://music.apple.com/de/artist/belli/1548826622" target="_blank" rel="noopener">
-          <span class="shroom" data-shroom="glow:violet;h:150;cap:120;seed:7"></span>
-          <span class="shroom-link__name">Apple Music</span><span class="shroom-link__hint">anhören</span>
-        </a>
-        <a class="shroom-link emerge" href="https://music.amazon.de/artists/B0DGY2B14V/belli" target="_blank" rel="noopener">
-          <span class="shroom" data-shroom="glow:gold;h:240;cap:110;seed:11"></span>
-          <span class="shroom-link__name">Amazon Music</span><span class="shroom-link__hint">streamen</span>
-        </a>
-        <a class="shroom-link emerge" href="https://www.instagram.com/ohhbelli/" target="_blank" rel="noopener">
-          <span class="shroom" data-shroom="glow:mint;h:130;cap:160;seed:19"></span>
-          <span class="shroom-link__name">Instagram</span><span class="shroom-link__hint">@ohhbelli</span>
-        </a>
-        <a class="shroom-link emerge" href="https://www.tiktok.com/@ohhbelli" target="_blank" rel="noopener">
-          <span class="shroom" data-shroom="glow:violet;h:210;cap:100;seed:23"></span>
-          <span class="shroom-link__name">TikTok</span><span class="shroom-link__hint">@ohhbelli</span>
-        </a>
-        <a class="shroom-link emerge" href="https://www.youtube.com/@ohhbelli" target="_blank" rel="noopener">
-          <span class="shroom" data-shroom="glow:mint;h:170;cap:135;seed:31"></span>
-          <span class="shroom-link__name">YouTube</span><span class="shroom-link__hint">@ohhbelli</span>
-        </a>
+      <div class="grove">
+        <div class="grove__shroom" aria-hidden="true"><span class="shroom" data-shroom="glow:violet;h:220;cap:150;seed:3"></span></div>
+        <ul class="tree-links emerge">
+          <li><a class="tree-link tree-link--main" href="https://linktr.ee/ohhbelli" target="_blank" rel="noopener"><svg class="tree-link__icon" aria-hidden="true"><use href="#i-tree"/></svg><span>alle Links</span><small>linktree</small></a></li>
+          <li><a class="tree-link" href="https://open.spotify.com/intl-de/artist/5mP8f62pbhO2GlQI1I4yin" target="_blank" rel="noopener"><svg class="tree-link__icon" aria-hidden="true"><use href="#i-headphones"/></svg><span>Spotify</span><small>folgen</small></a></li>
+          <li><a class="tree-link" href="https://music.apple.com/de/artist/belli/1548826622" target="_blank" rel="noopener"><svg class="tree-link__icon" aria-hidden="true"><use href="#i-notes"/></svg><span>Apple Music</span><small>anhören</small></a></li>
+          <li><a class="tree-link" href="https://music.amazon.de/artists/B0DGY2B14V/belli" target="_blank" rel="noopener"><svg class="tree-link__icon" aria-hidden="true"><use href="#i-disc"/></svg><span>Amazon Music</span><small>streamen</small></a></li>
+          <li><a class="tree-link" href="https://www.youtube.com/@ohhbelli" target="_blank" rel="noopener"><svg class="tree-link__icon" aria-hidden="true"><use href="#i-play"/></svg><span>YouTube</span><small>@ohhbelli</small></a></li>
+          <li><a class="tree-link" href="https://www.instagram.com/ohhbelli/" target="_blank" rel="noopener"><svg class="tree-link__icon" aria-hidden="true"><use href="#i-camera"/></svg><span>Instagram</span><small>@ohhbelli</small></a></li>
+          <li><a class="tree-link" href="https://www.tiktok.com/@ohhbelli" target="_blank" rel="noopener"><svg class="tree-link__icon" aria-hidden="true"><use href="#i-note"/></svg><span>TikTok</span><small>@ohhbelli</small></a></li>
+        </ul>
+        <div class="grove__shroom" aria-hidden="true"><span class="shroom" data-shroom="glow:gold;h:170;cap:120;seed:11"></span></div>
       </div>
     </section>
 
-    <!-- III · Visionen -->
-    <section class="chapter visionen" id="visionen" aria-labelledby="visionen-t">
+    <!-- III · Neu -->
+    <section class="chapter neu" id="neu" aria-labelledby="neu-t">
       <div class="chapter__head emerge">
         <span class="numeral">iii</span>
+        <h2 class="chapter__title" id="neu-t">neu</h2>
+        <p class="chapter__line">Die Debüt-EP – eine Geschichte übers Bleiben.</p>
+      </div>
+      <div class="records">
+        <article class="record emerge">
+          <div class="record__cover"><img src="assets/img/ep-ichbleibhier-800.webp" alt="Cover der EP „ich bleib hier“ von BELLI" width="800" height="800" loading="lazy"></div>
+          <p class="record__label">Debüt-EP · 30.10.2026</p>
+          <h3 class="record__title">ich bleib hier</h3>
+          <p class="record__text">Fünf Songs, eine Coming-of-Age-Geschichte über Bleiben und Loslassen, Vergangenheit und Zukunft. Für alle, die manchmal zu viel fühlen.</p>
+          <ol class="tracks">
+            <li>kleinstadt <small>(feat. schwerelos)</small></li>
+            <li>ist schon ok</li>
+            <li>ich bleib hier</li>
+            <li>labyrinth</li>
+            <li>heimgehen <small>(feat. young hoffi)</small></li>
+          </ol>
+          <a class="spell" href="https://open.spotify.com/intl-de/artist/5mP8f62pbhO2GlQI1I4yin" target="_blank" rel="noopener"><span>EP anhören</span></a>
+        </article>
+        <aside class="fairy emerge" id="fairyfam" aria-labelledby="fairyfam-t">
+          <span class="fairy__wings" aria-hidden="true">✦ ☾ ✦</span>
+          <h3 id="fairyfam-t">verpass nichts von BELLI</h3>
+          <p>Werde Teil der Fairy-Fam: neue Songs, Konzerte in deiner Nähe und kleine Geheimnisse aus dem Wald – direkt in dein Postfach.</p>
+          <form class="fairy__form" id="fairy-form" data-action="" novalidate>
+            <label class="sr" for="fairy-mail">Deine E-Mail-Adresse</label>
+            <input id="fairy-mail" name="EMAIL" type="email" autocomplete="email" placeholder="deine e-mail" required>
+            <input class="hp" name="email_address_check" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button class="spell" type="submit"><span>Fairy-Fam beitreten</span></button>
+            <p class="fairy__state" role="status" aria-live="polite"></p>
+          </form>
+          <p class="hush">Du bekommst erst eine Mail zum Bestätigen. Abmelden geht jederzeit mit einem Klick. Mehr im <a href="datenschutz.html#newsletter">Datenschutz</a>.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- IV · Visionen -->
+    <section class="chapter visionen" id="visionen" aria-labelledby="visionen-t">
+      <div class="chapter__head emerge">
+        <span class="numeral">iv</span>
         <h2 class="chapter__title" id="visionen-t">visionen</h2>
         <p class="chapter__line">Die neuesten drei Lichtungen. Tritt hindurch.</p>
       </div>
@@ -164,7 +206,7 @@
       <p class="hush emerge" style="text-align:center">Videos werden erst beim Eintreten von YouTube geladen – siehe <a href="datenschutz.html">Datenschutz</a>.</p>
     </section>
 
-    <!-- IV · Feenkreis -->
+    <!-- V · Feenkreis -->
     <section class="chapter feenkreis" id="feenkreis" aria-labelledby="feenkreis-t">
       <div class="stage" aria-hidden="true">
         <picture>
@@ -173,9 +215,9 @@
         </picture>
       </div>
       <div class="chapter__head emerge">
-        <span class="numeral">iv</span>
+        <span class="numeral">v</span>
         <h2 class="chapter__title" id="feenkreis-t">feenkreis</h2>
-        <p class="chapter__line">Wo BELLI live zu hören ist.</p>
+        <p class="chapter__line">Wo BELLI live zu hören ist – mit Band.</p>
       </div>
       <div class="ring emerge" id="ring">
         <div class="ring__center" id="ring-center">
@@ -186,16 +228,62 @@
       <div class="live-widget" id="live-widget" hidden></div>
       <p class="hush">Beim Rufen werden Daten an Bandsintown übertragen (<a href="datenschutz.html">Datenschutz</a>) ·
         <a href="https://www.bandsintown.com/a/15575670" target="_blank" rel="noopener">auf Bandsintown folgen</a></p>
+      <p class="live-news emerge"><a class="spell" href="#fairyfam"><span>neue Konzerte per Mail bekommen</span></a></p>
     </section>
 
-    <!-- V · Botschaft -->
+    <!-- VI · Merch -->
+    <section class="chapter merch" id="merch" aria-labelledby="merch-t">
+      <div class="emerge">
+        <span class="numeral">vi</span>
+        <h2 class="chapter__title" id="merch-t">merch</h2>
+        <p class="chapter__line">Ein bisschen Feenstaub für zu Hause.</p>
+      </div>
+      <div class="cd emerge">
+        <img src="assets/img/ep-ichbleibhier-800.webp" alt="CD „ich bleib hier“" width="260" height="260" loading="lazy">
+        <div>
+          <h3>ich bleib hier · CD</h3>
+          <p class="cd__price">12 € zzgl. Versand · limitierte Auflage</p>
+          <p>Die Debüt-EP auf CD, im Jewelcase mit Booklet und Lyrics. Schreib mir einfach – bezahlt wird sicher über PayPal (Waren &amp; Dienstleistungen), deine Adresse läuft direkt über PayPal.</p>
+          <div class="cd__buttons">
+            <a class="spell" href="https://ig.me/m/ohhbelli" target="_blank" rel="noopener"><span>per DM bestellen</span></a>
+            <a class="spell" href="mailto:info@bellimusik.de?subject=CD%20%E2%80%9Eich%20bleib%20hier%E2%80%9C%20bestellen"><span>per Mail</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VII · Presse -->
+    <section class="chapter presse" id="presse" aria-labelledby="presse-t">
+      <div class="chapter__head emerge">
+        <span class="numeral">vii</span>
+        <h2 class="chapter__title" id="presse-t">presse</h2>
+        <p class="chapter__line">Alles für Redaktionen, Radios und Veranstalter:innen.</p>
+      </div>
+      <div class="press-grid">
+        <div class="press-text emerge">
+          <p class="quote">„Ich streu Feenstaub in meine Songs.“</p>
+          <p>BELLI steht für deutschsprachigen Indie-Pop zwischen Singer-Songwriter und Dark Pop. Ihre Musik ist dreamy, intim und intensiv – zwischen Weltflucht, Sehnsucht und dem echten Leben. Als „Fee“, die sich in der heutigen Welt manchmal etwas fremd fühlt, schafft BELLI mit ihren Songs einen Safe Space für Gefühle, Herzschmerz und Coming-of-Age-Momente.</p>
+          <p>Im Oktober 2026 erschien ihre Debüt-EP „ich bleib hier“ bei Effortless Audio, das Releasekonzert in der Alten Utting in München war ausverkauft. Ihre Songs sind für alle, die manchmal zu viel fühlen.</p>
+        </div>
+        <ul class="downloads emerge">
+          <li><a href="assets/press/BELLI_Pressetext_2026.pdf" target="_blank" rel="noopener">Pressetext <small>PDF</small></a></li>
+          <li><a href="assets/press/BELLI_Biografie_2026.pdf" target="_blank" rel="noopener">Biografie <small>PDF</small></a></li>
+          <li><a href="assets/press/BELLI_Logos.zip" download>Logos schwarz &amp; weiß <small>ZIP</small></a></li>
+          <li><a href="https://drive.google.com/drive/folders/1Inc4VG1ESgPASyS3NgQkz6ls8uVGWBNp" target="_blank" rel="noopener">Pressefotos <small>Drive</small></a></li>
+          <li><a href="https://linktr.ee/ohhbelli" target="_blank" rel="noopener">Alle Links <small>Linktree</small></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- VIII · Botschaft -->
     <section class="chapter botschaft" id="botschaft" aria-labelledby="botschaft-t">
       <div class="emerge">
-        <span class="numeral">v</span>
+        <span class="numeral">viii</span>
         <h2 class="chapter__title" id="botschaft-t">eine botschaft</h2>
-        <p class="chapter__line" style="margin-left:auto;margin-right:auto">Booking, Presse &amp; alles, was der Wind sonst noch tragen soll.</p>
+        <p class="chapter__line" style="margin-left:auto;margin-right:auto">Booking &amp; Presse über Eskapaden – und alles, was der Wind sonst noch tragen soll.</p>
         <a class="letter" id="letter" href="#botschaft" data-u="lm" data-d="eskapaden.net">lm [at] eskapaden.net</a><br>
         <button class="spell" type="button" id="copy"><span>Adresse einfangen</span></button>
+        <span class="also">für alles andere: <a href="mailto:info@bellimusik.de">info@bellimusik.de</a></span>
       </div>
     </section>
   </div>
@@ -203,8 +291,9 @@
   <footer class="roots">
     <canvas class="roots__forest" data-forest="roots" aria-hidden="true"></canvas>
     <div class="roots__inner">
-      <img class="roots__sig" src="assets/img/signature.webp" alt="BELLI" width="80" height="80" loading="lazy">
+      <img class="roots__sig" src="assets/img/logo-belli.webp" alt="BELLI" width="80" height="65" loading="lazy">
       <nav aria-label="Social Media">
+        <a href="https://linktr.ee/ohhbelli" target="_blank" rel="noopener">Linktree</a>
         <a href="https://open.spotify.com/intl-de/artist/5mP8f62pbhO2GlQI1I4yin" target="_blank" rel="noopener">Spotify</a>
         <a href="https://music.apple.com/de/artist/belli/1548826622" target="_blank" rel="noopener">Apple Music</a>
         <a href="https://music.amazon.de/artists/B0DGY2B14V/belli" target="_blank" rel="noopener">Amazon Music</a>
@@ -223,5 +312,6 @@
   <div class="whisper-toast" id="toast" role="status" aria-live="polite"></div>
   <script src="assets/js/forest.js" defer></script>
   <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/fairy.js" defer></script>
 </body>
 </html>

@@ -2,6 +2,7 @@
 
 - `site/` – die fertige Website (das wird hochgeladen, ca. 680 KB)
 - `src/` – lesbarer Quellcode für CSS/JS (zum Bearbeiten)
+- `newsletter/` – Fairy-Fam-Mailvorlagen für Brevo (siehe newsletter/README.md)
 - `build.sh` – minimiert `src/` nach `site/assets/` (braucht Node.js): `./build.sh`
 - `dateiennn/` – Original-Fotos (nur lokal, nicht im Repo)
 - `.github/workflows/pages.yml` – Deployment auf GitHub Pages

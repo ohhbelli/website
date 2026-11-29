@@ -18,7 +18,7 @@
   const lerp = (a, b, t) => a + (b - a) * t;
 
   const PALETTE = {
-    mint:   { core: '#f2fffb', mid: '#8dffe0', edge: '#145a4c', stem: '#cfeee6', glow: 'rgba(141,255,224,.85)', rgb: [141, 255, 224] },
+    mint:   { core: '#fff4f8', mid: '#f2b8cf', edge: '#6b2f4c', stem: '#f0dbe4', glow: 'rgba(242,184,207,.85)', rgb: [242, 184, 207] },
     violet: { core: '#f7f1ff', mid: '#c9b2ff', edge: '#3f2777', stem: '#e2dcf2', glow: 'rgba(201,178,255,.85)', rgb: [201, 178, 255] },
     gold:   { core: '#fffaf0', mid: '#ffd98a', edge: '#6e4510', stem: '#f1e8d4', glow: 'rgba(255,217,138,.8)',  rgb: [255, 230, 166] },
   };
@@ -27,7 +27,7 @@
      PILZE (SVG)
      ======================================================= */
   const MUSH = {
-    mint:   { hi: '#c4e9df', mid: '#68b6a3', lo: '#2b6a5d', edge: '#0b2822', stem: '#bfd3cc', glow: '141,255,224' },
+    mint:   { hi: '#f6d5e2', mid: '#d98fae', lo: '#8a4a68', edge: '#2a1220', stem: '#e2ccd6', glow: '242,184,207' },
     violet: { hi: '#d9cff1', mid: '#9a8bd0', lo: '#4c3c8a', edge: '#171035', stem: '#cfc7e3', glow: '201,178,255' },
     gold:   { hi: '#f1e1ba', mid: '#d3a465', lo: '#80532a', edge: '#2b1b08', stem: '#e2d6bd', glow: '255,217,138' },
   };
@@ -524,7 +524,7 @@
 
   const fr = rng(77);
   // Glühwürmchen: warmes Gelbgrün, Mint, Gold, ein Hauch Violett
-  const flyColors = [[236, 255, 150], [141, 255, 224], [255, 226, 140], [200, 255, 170], [201, 178, 255], [236, 255, 150], [141, 255, 224], [255, 226, 140]];
+  const flyColors = [[236, 255, 150], [242, 184, 207], [255, 226, 140], [200, 255, 170], [201, 178, 255], [236, 255, 150], [242, 184, 207], [255, 226, 140]];
   fairies = flyColors.slice(0, small ? 4 : 8).map((rgb, i) => ({
     rgb, a1: lerp(.04, .1, fr()), a2: lerp(.06, .14, fr()), b1: lerp(.07, .15, fr()), b2: lerp(.2, .4, fr()),
     p1: fr() * TAU, p2: fr() * TAU, p3: fr() * TAU, blink: lerp(.5, 1.1, fr()), bp: fr() * TAU,

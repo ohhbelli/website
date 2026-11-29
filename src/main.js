@@ -71,15 +71,15 @@
     a.className = 'bit-widget-initializer';
     const opts = {
       'artist-name': 'id_15575670', 'language': 'de', 'font': 'Cormorant Garamond',
-      'background-color': 'rgba(0,0,0,0)', 'text-color': '#e3f1ec', 'separator-color': 'rgba(141,255,224,0.2)',
+      'background-color': 'rgba(0,0,0,0)', 'text-color': '#efe9f6', 'separator-color': 'rgba(201,167,255,0.2)',
       'auto-style': 'false', 'display-limit': 'all', 'display-lineup': 'false', 'display-start-time': 'false',
-      'date-format': 'D. MMM YYYY', 'date-orientation': 'horizontal', 'date-border-color': 'rgba(141,255,224,0.4)',
+      'date-format': 'D. MMM YYYY', 'date-orientation': 'horizontal', 'date-border-color': 'rgba(201,167,255,0.4)',
       'date-border-radius': '0px', 'event-ticket-text': 'TICKETS', 'event-ticket-cta-bg-color': 'rgba(0,0,0,0)',
-      'event-ticket-cta-text-color': '#8dffe0', 'event-ticket-cta-border-color': '#8dffe0', 'event-ticket-cta-border-width': '1px',
+      'event-ticket-cta-text-color': '#c9a7ff', 'event-ticket-cta-border-color': '#c9a7ff', 'event-ticket-cta-border-width': '1px',
       'event-ticket-cta-border-radius': '0px', 'event-rsvp-position': 'hidden', 'follow-section-position': 'hidden',
       'play-my-city-position': 'bottom', 'play-my-city-header-text': 'Keine Show in deiner Nähe?',
-      'play-my-city-cta-text': 'SHOW ANFRAGEN', 'play-my-city-cta-bg-color': 'rgba(0,0,0,0)', 'play-my-city-cta-text-color': '#8dffe0',
-      'play-my-city-cta-border-color': '#8dffe0', 'play-my-city-cta-border-width': '1px', 'play-my-city-cta-border-radius': '0px',
+      'play-my-city-cta-text': 'SHOW ANFRAGEN', 'play-my-city-cta-bg-color': 'rgba(0,0,0,0)', 'play-my-city-cta-text-color': '#c9a7ff',
+      'play-my-city-cta-border-color': '#c9a7ff', 'play-my-city-cta-border-width': '1px', 'play-my-city-cta-border-radius': '0px',
       'layout-breakpoint': '700', 'app-id': '891f8f3855f2e384a898d81dc5630ce6', 'bit-logo-position': 'hidden',
     };
     Object.entries(opts).forEach(([k, v]) => a.setAttribute('data-' + k, v));
