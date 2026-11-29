@@ -102,14 +102,13 @@
   .tree-link{padding:14px 20px}
 }
 
-/* ── Fee im Hero: führt zur EP ── */
-.hero__fairy{display:inline-flex;flex-direction:column;align-items:center;margin:4px auto 0;text-decoration:none;color:var(--muted);animation:rise 2s 2.6s both}
-.hero__fairy svg{width:clamp(78px,8vw,104px);height:auto;overflow:visible;animation:fairy-float 5s ease-in-out infinite;filter:drop-shadow(0 0 10px rgba(242,184,207,.55)) drop-shadow(0 0 26px rgba(201,167,255,.35));transition:transform .5s,filter .5s}
-.hero__fairy-wings{transform-origin:60px 55px;animation:fairy-wings .45s ease-in-out infinite alternate}
-.hero__fairy-star{transform-origin:84px 43px;animation:twinkle 2.4s ease-in-out infinite}
-.hero__fairy span{font-size:11px;letter-spacing:.35em;text-transform:uppercase;margin-top:-2px;opacity:.75;transition:opacity .4s,color .4s;text-shadow:0 0 8px #000}
-.hero__fairy:hover svg,.hero__fairy:focus-visible svg{transform:scale(1.12);filter:drop-shadow(0 0 14px rgba(242,184,207,.9)) drop-shadow(0 0 40px rgba(201,167,255,.6))}
-.hero__fairy:hover span,.hero__fairy:focus-visible span{opacity:1;color:var(--rose)}
-@keyframes fairy-float{0%,100%{translate:0 0;rotate:-3deg}50%{translate:0 -9px;rotate:3deg}}
-@keyframes fairy-wings{from{transform:scaleX(1)}to{transform:scaleX(.72)}}
-@media (prefers-reduced-motion:reduce){.hero__fairy svg,.hero__fairy-wings{animation:none}}
+/* ── Fee im Hero: kleine Silhouette im Wald, führt zur EP ── */
+.hero__fairy{position:absolute;z-index:4;left:calc(50% + clamp(150px,22vw,330px));top:58%;width:clamp(40px,3.4vw,50px);color:#04070a;animation:fairy-drift 9s ease-in-out infinite}
+.hero__fairy svg{display:block;width:100%;height:auto;fill:currentColor;stroke:currentColor;overflow:visible;filter:drop-shadow(0 0 1px rgba(236,228,245,.55)) drop-shadow(0 0 8px rgba(201,167,255,.35));transition:filter .5s,transform .5s}
+.hero__fairy-wings{transform-origin:31px 29px;animation:fairy-wings .5s ease-in-out infinite alternate}
+.hero__fairy-star{fill:#f6f2ff;stroke:none;transform-origin:49.5px 17.5px;animation:twinkle 2.4s ease-in-out infinite}
+.hero__fairy:hover svg,.hero__fairy:focus-visible svg{transform:scale(1.25);filter:drop-shadow(0 0 2px rgba(242,184,207,.9)) drop-shadow(0 0 14px rgba(201,167,255,.8))}
+@keyframes fairy-drift{0%,100%{translate:0 0;rotate:-4deg}25%{translate:-10px -8px;rotate:2deg}50%{translate:-4px -16px;rotate:5deg}75%{translate:6px -6px;rotate:-1deg}}
+@keyframes fairy-wings{from{transform:scaleX(1)}to{transform:scaleX(.6)}}
+@media(max-width:600px){.hero__fairy{left:auto;right:12%;top:62%;width:32px}}
+@media (prefers-reduced-motion:reduce){.hero__fairy,.hero__fairy-wings{animation:none}}
