@@ -20,7 +20,7 @@
   const PALETTE = {
     mint:   { core: '#fff4f8', mid: '#f2b8cf', edge: '#6b2f4c', stem: '#f0dbe4', glow: 'rgba(242,184,207,.85)', rgb: [242, 184, 207] },
     violet: { core: '#f7f1ff', mid: '#c9b2ff', edge: '#3f2777', stem: '#e2dcf2', glow: 'rgba(201,178,255,.85)', rgb: [201, 178, 255] },
-    gold:   { core: '#fffaf0', mid: '#ffd98a', edge: '#6e4510', stem: '#f1e8d4', glow: 'rgba(255,217,138,.8)',  rgb: [255, 230, 166] },
+    gold:   { core: '#ffffff', mid: '#dfe4f2', edge: '#4a5068', stem: '#eef0f6', glow: 'rgba(214,222,242,.8)',  rgb: [222, 228, 246] },
   };
 
   /* =======================================================
@@ -29,7 +29,7 @@
   const MUSH = {
     mint:   { hi: '#f6d5e2', mid: '#d98fae', lo: '#8a4a68', edge: '#2a1220', stem: '#e2ccd6', glow: '242,184,207' },
     violet: { hi: '#d9cff1', mid: '#9a8bd0', lo: '#4c3c8a', edge: '#171035', stem: '#cfc7e3', glow: '201,178,255' },
-    gold:   { hi: '#f1e1ba', mid: '#d3a465', lo: '#80532a', edge: '#2b1b08', stem: '#e2d6bd', glow: '255,217,138' },
+    gold:   { hi: '#eef1f8', mid: '#b9c0d4', lo: '#6c7390', edge: '#1c1f2c', stem: '#dde1ea', glow: '214,222,242' },
   };
 
   // gemeinsame Verläufe & Filter (einmal im Dokument)
@@ -102,7 +102,7 @@
         const sr = capW * lerp(.018, .045, r()) * (1 - Math.abs(u) * .55) * (kind === 1 ? .6 : 1);
         sp += `<ellipse cx="${f(ccx + u * capW / 2 * .95)}" cy="${f(yy)}" rx="${f(sr)}" ry="${f(sr * .62)}"/>`;
       }
-      o += `<g fill="#fff6e6" opacity="${kind === 0 ? .5 : .32}">${sp}</g>`;
+      o += `<g fill="#f6f2ff" opacity="${kind === 0 ? .5 : .32}">${sp}</g>`;
     } else {
       let st2 = '';
       for (let i = -3; i <= 3; i++) st2 += `M${f(ccx + i * capW * .02)},${f(T + 3)}Q${f(ccx + i * capW * .12)},${f(y0 - ch * .4)} ${f(ccx + i * capW * .15)},${f(y0 - 1)}`;
@@ -409,7 +409,7 @@
     const inDisc = (k = 1) => { const a = r() * TAU, d = Math.sqrt(r()) * R * .93 * k; return [cx + Math.cos(a) * d, cx + Math.sin(a) * d]; };
     g.save(); g.beginPath(); g.arc(cx, cx, R, 0, TAU); g.clip();
     let gr = g.createRadialGradient(cx - R * .3, cx - R * .25, R * .1, cx, cx, R);
-    gr.addColorStop(0, '#f6f3e8'); gr.addColorStop(.65, '#dedbcf'); gr.addColorStop(1, '#a8a79f');
+    gr.addColorStop(0, '#f4f2fa'); gr.addColorStop(.65, '#dcdae6'); gr.addColorStop(1, '#a7a6b6');
     g.fillStyle = gr; g.fillRect(0, 0, S, S);
     // Meere: weiche graue Flecken
     for (let i = 0; i < 8; i++) {
@@ -478,7 +478,7 @@
   }
 
   function starColor(s, a) {
-    return s.tint < .15 ? `rgba(255,236,190,${a})` : s.tint < .3 ? `rgba(190,255,235,${a})` : `rgba(235,245,255,${a})`;
+    return s.tint < .15 ? `rgba(228,214,255,${a})` : s.tint < .3 ? `rgba(246,206,224,${a})` : `rgba(235,245,255,${a})`;
   }
   function drawStar(c, s, a) {
     c.fillStyle = starColor(s, a);
@@ -524,7 +524,7 @@
 
   const fr = rng(77);
   // Glühwürmchen: warmes Gelbgrün, Mint, Gold, ein Hauch Violett
-  const flyColors = [[236, 255, 150], [242, 184, 207], [255, 226, 140], [200, 255, 170], [201, 178, 255], [236, 255, 150], [242, 184, 207], [255, 226, 140]];
+  const flyColors = [[226, 230, 248], [242, 184, 207], [201, 178, 255], [242, 184, 207], [201, 178, 255], [226, 230, 248], [242, 184, 207], [201, 178, 255]];
   fairies = flyColors.slice(0, small ? 4 : 8).map((rgb, i) => ({
     rgb, a1: lerp(.04, .1, fr()), a2: lerp(.06, .14, fr()), b1: lerp(.07, .15, fr()), b2: lerp(.2, .4, fr()),
     p1: fr() * TAU, p2: fr() * TAU, p3: fr() * TAU, blink: lerp(.5, 1.1, fr()), bp: fr() * TAU,
@@ -591,7 +591,7 @@
     fctx.moveTo(x, y); fctx.lineTo(x + 4.5 * s, y - 3.5 * s * w);
     fctx.stroke();
     fctx.globalAlpha = Math.min(1, .5 + .5 * a);
-    fctx.fillStyle = '#ffffeb';
+    fctx.fillStyle = '#f6f2ff';
     fctx.beginPath(); fctx.arc(x, y, 1.4 * s, 0, TAU); fctx.fill();
     fctx.globalAlpha = 1;
     if (!reduce && pulse > .3 && Math.random() < .12) spawn(x, y, f.rgb, 1);

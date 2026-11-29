@@ -18,7 +18,7 @@
   --muted: #b3a8c4;
   --glow: #c9a7ff;
   --glow-soft: rgba(201, 167, 255, 0.45);
-  --gold: #ffe6a6;
+  --gold: #dfe4f2;
   --violet: #c9b2ff;
   --serif: "Cormorant", "Cormorant Garamond", Garamond, "Times New Roman", serif;
   --gutter: clamp(16px, 5vw, 64px);
@@ -193,22 +193,24 @@ button { font: inherit; color: inherit; }
 .visionen .chapter__head { text-align: right; }
 .visionen .chapter__line { margin-left: auto; }
 .portals {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 4vw, 60px);
-  margin-top: clamp(50px, 8vw, 110px); align-items: start;
+  position: relative; display: flex; justify-content: center; align-items: flex-start; flex-wrap: wrap;
+  gap: clamp(22px, 4vw, 56px); max-width: 980px; margin: clamp(50px, 8vw, 100px) auto 0; padding: 0 0 46px; isolation: isolate;
 }
-.portal { position: relative; text-align: center; }
-.portal:nth-child(2) { margin-top: clamp(40px, 10vw, 140px); }
-.portal:nth-child(3) { margin-top: clamp(10px, 4vw, 50px); }
+.portals::after { /* die Lichtung: leuchtender Waldboden unter den Portalen */
+  content: ""; position: absolute; left: 4%; right: 4%; bottom: 0; height: 120px; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse 50% 60% at 50% 100%, rgba(201,167,255,.22), rgba(242,184,207,.07) 55%, transparent 75%);
+}
+.portal { position: relative; text-align: center; width: clamp(200px, 24vw, 260px); }
 .portal__door {
   all: unset; box-sizing: border-box; position: relative; display: block; width: 100%; cursor: pointer;
-  aspect-ratio: 3 / 4.3; border-radius: 999px 999px 6px 6px; overflow: hidden; isolation: isolate;
+  aspect-ratio: 4 / 5; border-radius: 999px 999px 6px 6px; overflow: hidden; isolation: isolate;
   box-shadow: 0 0 0 1px rgba(201,167,255,.35), 0 0 0 9px rgba(3,8,10,.6), 0 0 0 10px rgba(201,167,255,.15), 0 0 60px -10px var(--glow-soft);
   transition: box-shadow .8s;
 }
-.portal__door img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(.6) brightness(.7) hue-rotate(-10deg); transform: scale(1.12); transition: transform 2s cubic-bezier(.2,.7,.2,1), filter 1s; }
+.portal__door img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(.95) brightness(.92); transform: scale(1.03); transition: transform 2s cubic-bezier(.2,.7,.2,1), filter 1s; }
 .portal__door::before { /* Nebel im Portal */
   content: ""; position: absolute; inset: 0; z-index: 1;
-  background: radial-gradient(ellipse at 50% 110%, rgba(216,239,232,.35), transparent 60%), linear-gradient(to top, rgba(3,8,10,.7), transparent 50%);
+  background: radial-gradient(ellipse at 50% 115%, rgba(201,167,255,.2), transparent 55%), linear-gradient(to top, rgba(3,8,10,.55), transparent 42%);
   transition: opacity 1s;
 }
 .portal__door::after { /* Glanz-Bogen */
@@ -225,8 +227,8 @@ button { font: inherit; color: inherit; }
 }
 .portal__play::before { content: "✦"; display: block; font-size: 28px; letter-spacing: 0; margin-bottom: 6px; animation: twinkle 3s ease-in-out infinite; }
 @keyframes twinkle { 0%,100% { transform: scale(1) rotate(0); opacity: .7; } 50% { transform: scale(1.35) rotate(45deg); opacity: 1; } }
-.portal__title { margin: 26px 0 0; font-weight: 300; font-style: italic; font-size: clamp(34px, 3.6vw, 54px); line-height: 1; }
-.portal__kind { font-size: 13px; letter-spacing: .4em; text-transform: uppercase; color: var(--muted); margin-top: 8px; }
+.portal__title { margin: 22px 0 0; font-weight: 300; font-style: italic; font-size: clamp(28px, 2.6vw, 38px); line-height: 1; }
+.portal__kind { font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: var(--muted); margin-top: 8px; }
 .visionen__more { text-align: center; margin-top: clamp(60px, 8vw, 100px); }
 
 /* Lightbox */
@@ -328,13 +330,12 @@ button { font: inherit; color: inherit; }
 .legal-page h2 { font-weight: 500; font-size: 17px; letter-spacing: .3em; text-transform: uppercase; color: var(--glow); margin: 44px 0 10px; }
 .legal-page p { color: #cfe2db; }
 .legal-page a { color: var(--glow); }
-.todo { background: rgba(255,230,166,.12); color: var(--gold); padding: 0 6px; font-style: italic; }
+.todo { background: rgba(223,228,242,.12); color: var(--gold); padding: 0 6px; font-style: italic; }
 .top--solid .top__sig { opacity: 1; }
 
 /* ---------- Responsiv ---------- */
 @media (max-width: 860px) {
-  .portals { grid-template-columns: 1fr; max-width: 420px; margin-left: auto; margin-right: auto; gap: 70px; }
-  .portal:nth-child(n) { margin-top: 0; }
+  .portals { gap: 40px 22px; }
   .visionen .chapter__head { text-align: left; }
   .visionen .chapter__line { margin-left: 0; }
   .meadow { justify-content: center; row-gap: 30px; }
