@@ -138,7 +138,7 @@ welcome = mail(
          p("hey du fee,<br>ab jetzt bist du als erstes dabei: neue musik, konzerte in deiner nähe, merch und "
            "ein paar dinge, die es nur hier gibt. versprochen: keine flut, nur feenstaub, wenn es wirklich was gibt.", "center") +
          p("zum einstieg: meine debüt-ep <span style=\"color:" + ROSE + "\">„ich bleib hier“</span> – fünf songs übers bleiben und loslassen.", "center") +
-         button("ep anhören", "https://open.spotify.com/intl-de/artist/5mP8f62pbhO2GlQI1I4yin") +
+         button("ep anhören", "https://sndo.ffm.to/6keydvd") +
          p("alles liebe,<br>BELLI ✦", "center", MUTED, 17)))
 
 # 3 · Newsletter-Vorlage zum Kopieren und Ausfüllen

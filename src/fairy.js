@@ -25,6 +25,7 @@
       data.append('EMAIL', mail.value);
       data.append('email_address_check', '');
       data.append('locale', 'de');
+      data.append('html_type', 'simple');
       await fetch(action, { method: 'POST', body: data, mode: 'no-cors' });
       form.reset();
       state.textContent = 'Fast geschafft! Schau in dein Postfach und bestätige deine Anmeldung ✦';
@@ -33,4 +34,14 @@
       state.textContent = 'Da ist etwas schiefgegangen. Versuch es gleich nochmal.';
     }
   });
+})();
+
+/* Nach dem Klick auf den Bestätigungslink kommt man mit ?fairyfam=willkommen zurück */
+(() => {
+  if (!/[?&]fairyfam=willkommen/.test(location.search)) return;
+  const state = document.querySelector('#fairy-form .fairy__state');
+  if (state) state.textContent = 'Willkommen in der Fairy-Fam! Du bist jetzt dabei ✦';
+  const t = document.getElementById('toast');
+  if (t) { t.textContent = 'willkommen in der fairy-fam ✦'; t.classList.add('is-on', 'show'); setTimeout(() => t.classList.remove('is-on', 'show'), 5000); }
+  history.replaceState(null, '', location.pathname + location.hash);
 })();
